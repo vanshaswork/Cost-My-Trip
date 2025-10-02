@@ -21,7 +21,7 @@ export default function SetPassword() {
 
   const [error, setError] = useState("");
 
-  console.log(session?.user.hasPassword)
+
   
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
