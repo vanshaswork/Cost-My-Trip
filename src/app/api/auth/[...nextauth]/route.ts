@@ -3,7 +3,7 @@ import GithubProvider from "next-auth/providers/github";
 import CredentialsProvider from "next-auth/providers/credentials";
 import connectDB from "@/lib/db";
 import { IUser, User } from "@/app/model/user";
-import { pages } from "next/dist/build/templates/app-page";
+
 import crypto from "crypto";
 
 import bcrypt from "bcryptjs";
@@ -66,6 +66,7 @@ export const authOptions: NextAuthOptions = {
       if (!ifUserExist) {
         const randomPassword = generateRandomPassword(12);
         const hashPassword = await bcrypt.hash(randomPassword, 12);
+        console.log(randomPassword)
         await User.create({
           name: user.name,
           email: user.email,
@@ -73,6 +74,8 @@ export const authOptions: NextAuthOptions = {
           image: user.image,
           password: hashPassword,
         });
+
+        (user as any).isNewUser = true
       }
       return true;
     },
@@ -82,6 +85,7 @@ export const authOptions: NextAuthOptions = {
         token._id = user._id;
         token.email = user.email;
         token.name = user.name;
+        token.isNewUser = (user as any).isNewUser ?? false
 
         if (account) {
           token.provider = account.provider; 
@@ -95,6 +99,7 @@ export const authOptions: NextAuthOptions = {
         session.user.name = token.name;
         session.user.email = token.email;
         session.user.provider = token.provider;
+        session.user.isNewUser = token.isNewUser
       }
       return session;
     },

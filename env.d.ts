@@ -9,5 +9,7 @@ declare namespace NodeJS {
     GITHUB_ID: string;
     GITHUB_SECRET: string;
     TOKEN_SECRET: string
+    NEXT_PUBLIC_GEOAPIFY_KEY: string
+    ORS_API_KEY: string
   }
 }

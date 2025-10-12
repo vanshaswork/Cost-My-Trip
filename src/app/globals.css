@@ -112,11 +112,43 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+/* Add this to your globals.css file */
+
+@keyframes scale-up-reveal {
+  0% {
+    /* Start as a tiny, invisible dot */
+    transform: scale(0);
+    opacity: 0;
   }
-  body {
-    @apply bg-background text-foreground;
+  60% {
+    /* Overshoot slightly for a bouncy effect */
+    transform: scale(1.1);
+    opacity: 1;
   }
+  100% {
+    /* Settle at normal size */
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.logo-container {
+  /* Use flexbox to keep letters on the same line */
+  display: flex;
+  font-size: 1.25rem; /* Corresponds to text-xl */
+  font-weight: 700;   /* Corresponds to font-bold */
+  color: white;
+}
+
+.logo-char {
+  /* Prepare each character for animation */
+  opacity: 0; /* Start invisible */
+  transform: scale(0);
+  animation: scale-up-reveal 0.4s forwards ease-in-out;
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }

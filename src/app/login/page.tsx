@@ -14,7 +14,7 @@ function LoginPage() {
   }, [session, router]);
 
   return (
-    <div className="bg-muted flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
+    <div className="bg-[url('/image/bg-trip3.jpg')] bg-cover bg-center flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
       <div className="flex w-full max-w-sm flex-col gap-6">
         {session ? (
           <>  Hello

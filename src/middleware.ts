@@ -9,7 +9,7 @@ export async function middleware(request: NextRequest) {
   if (
     token &&
     (request.nextUrl.pathname === "/login" ||
-      request.nextUrl.pathname === "/signup")
+      request.nextUrl.pathname === "/sign-up")
   ) {
     return NextResponse.redirect(new URL("/", request.url));
   }
@@ -20,7 +20,7 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     "/login",
-    "/signup",
+    "/sign-up",
     "/profile/:path*",
     "/settings/:path*",
     "/dashboard/:path*",

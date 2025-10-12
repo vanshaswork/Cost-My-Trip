@@ -5,6 +5,7 @@ declare module "next-auth" {
     user: {
       id: string;
         provider: string
+        isNewUser : boolean
     } & DefaultSession["user"];
   }
 
@@ -13,12 +14,14 @@ declare module "next-auth" {
     name: string;
     email: string;
       provider: string
+  
   }
 }
 
 declare module "next-auth/jwt" {
   interface JWT {
     _id: string;
-    provider: string    
+    provider: string  
+     isNewUser : boolean 
   }
 }
